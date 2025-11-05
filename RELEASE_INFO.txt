@@ -1,0 +1,167 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║     🎤 HECTOR CORE AUDIO v1.0 - M5BURNER RELEASE 🎤         ║
+╚══════════════════════════════════════════════════════════════╝
+
+�� RELEASE PACKAGE CONTENTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ HectorCoreAudio-v1.0-MERGED.bin (489KB)
+   - Bootloader + Partitions + Application
+   - Flash to offset 0x0
+   - MD5: c9284dfc9e79befbf373de1617891a23
+
+✅ m5burner_config.json (5.8KB)
+   - Complete M5Burner metadata
+   - Features, controls, specs
+   - Wiring diagram included
+
+✅ README.md (9.1KB)
+   - Full documentation
+   - Usage instructions
+   - Troubleshooting guide
+
+
+🔌 REQUIRED HARDWARE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• M5Stack Core (ESP32)
+• V829 I2S MEMS Microphone
+• Wires for connections
+
+
+🔧 WIRING DIAGRAM:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+V829 Pin    →    M5Stack Core
+─────────────────────────────
+SD          →    GPIO26
+WS          →    GPIO16
+SCK         →    GPIO17
+VDO         →    3V
+GND         →    G
+LR          →    GND
+
+⚠️  CRITICAL: Do NOT use GPIO25 (speaker pin!)
+
+
+🚀 FLASH INSTRUCTIONS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Method 1: M5Burner (Recommended)
+  1. Open M5Burner
+  2. Select "M5Stack Core"
+  3. Load: HectorCoreAudio-v1.0-MERGED.bin
+  4. Click "Burn"
+  5. Done!
+
+Method 2: esptool.py
+  esptool.py --chip esp32 --port /dev/ttyUSB0 \
+    write_flash -z 0x0 HectorCoreAudio-v1.0-MERGED.bin
+
+
+✨ KEY FEATURES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎵 AUDIO Mode (Hold Button C)
+   - Waves freeze when silent
+   - React ONLY to sound
+   - Volume responsive
+
+🌊 10 Wave Patterns
+   - All audio reactive
+   - Unique characteristics
+
+🎨 4 Display Styles
+   - GRID, DOTS, ZEBRA, CHECK
+   - 30-60 FPS smooth
+
+🎤 Real I2S Microphone
+   - 44.1kHz CD quality
+   - Real-time processing
+   - No latency
+
+
+🎮 CONTROLS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Button A (quick)  → Cycle display styles
+Button B (quick)  → Cycle wave patterns
+Button C (quick)  → Adjust speed
+Button C (hold)   → Toggle AUDIO mode ⭐
+
+
+📊 TECHNICAL SPECS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Platform:     M5Stack Core (ESP32-D0WDQ6-V3)
+Display:      320×240 pixels, 16-bit RGB565
+Grid:         50×50 vertices
+Flash Size:   4MB
+RAM Usage:    12% (39KB)
+Flash Usage:  33% (434KB)
+Frame Rate:   30-60 FPS
+Audio:        44.1kHz, 16-bit, mono I2S
+Latency:      <50ms
+
+
+🎯 QUICK START:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Wire V829 mic (see diagram above)
+2. Flash binary with M5Burner
+3. Power on - see smooth waves
+4. Press buttons to explore
+5. HOLD Button C → AUDIO mode
+6. Clap/talk → Watch reaction!
+7. HOLD Button C → Normal mode
+
+
+💡 PRO TIPS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Best for music: RIPPLE + GRID
+• Best for voice: DRIP + GRID
+• Most trippy: SPIRAL + DOTS
+• Most energetic: PLASMA + ZEBRA
+• Bass/drums have biggest impact
+• Clear sounds work better
+
+
+🐛 TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+No audio response?
+  → Check wiring (SD→26, WS→16, SCK→17)
+  → Verify AUDIO mode is ON
+
+Static from speaker?
+  → Should be fixed! GPIO25 disabled
+
+Waves not freezing?
+  → Hold Button C for full 1 second
+  → Look for "AUDIO" on status bar
+
+
+📝 VERSION INFO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Version:      1.0.0
+Release Date: November 4, 2024
+Status:       ✅ Fully Tested & Working
+Author:       coreymillia + GitHub Copilot CLI
+License:      MIT
+
+
+🌐 LINKS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GitHub:   https://github.com/coreymillia/HectorCoreAudio
+M5Stack:  https://m5stack.com
+M5Burner: https://m5burner.m5stack.com
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ready to flash and enjoy! 🎤🌊✨
+

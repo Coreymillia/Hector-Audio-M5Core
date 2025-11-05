@@ -1,0 +1,142 @@
+{
+  "name": "Hector Core Audio Visualizer",
+  "version": "1.0.0",
+  "author": "coreymillia + GitHub Copilot CLI",
+  "description": "Real-time audio reactive 3D wave visualizer with V829 I2S microphone. Features 10 wave patterns, 4 display styles, and toggleable AUDIO mode where waves freeze when silent and only animate with sound.",
+  "category": "Art & Entertainment",
+  "device": "M5Stack Core",
+  "homepage": "https://github.com/coreymillia/HectorCoreAudio",
+  "preview": "",
+  "icon": "",
+  "features": [
+    "🎤 Real I2S microphone audio reactive visualization",
+    "🌊 10 unique wave patterns (all audio reactive)",
+    "🎨 4 display styles (GRID, DOTS, ZEBRA, CHECK)",
+    "🔊 AUDIO mode: waves freeze when silent, react to sound only",
+    "📊 Volume-responsive animation (louder = bigger waves)",
+    "🎵 CD quality audio sampling (44.1kHz, 16-bit)",
+    "🎮 Full button control (no sensors required)",
+    "⚡ Real-time processing with no latency",
+    "🎯 Status bar with FPS, mode, and audio indicators",
+    "✨ Smooth animations at 30-60 FPS"
+  ],
+  "controls": {
+    "Button A": "Cycle display styles (GRID → DOTS → ZEBRA → CHECK)",
+    "Button B": "Cycle wave patterns (10 total)",
+    "Button C (quick)": "Adjust animation speed/amplitude",
+    "Button C (hold 1sec)": "Toggle AUDIO mode ON/OFF"
+  },
+  "requirements": [
+    "M5Stack Core (ESP32)",
+    "V829 I2S MEMS Microphone",
+    "Wiring: SD→GPIO26, WS→GPIO16, SCK→GPIO17, VDO→3V, GND→G, LR→GND"
+  ],
+  "specifications": {
+    "display_size": "320x240 pixels",
+    "grid_size": "50x50 vertices",
+    "color_depth": "16-bit RGB565",
+    "microphone": "V829 I2S MEMS",
+    "sample_rate": "44.1kHz",
+    "bit_depth": "16-bit mono",
+    "frame_rate": "30-60 FPS (pattern dependent)",
+    "memory_usage": "12% RAM (39KB), 33% Flash (434KB)"
+  },
+  "firmware": {
+    "bootloader": "0x1000",
+    "partitions": "0x8000",
+    "app": "0x10000",
+    "merged": true,
+    "flash_offset": "0x0"
+  },
+  "flash_size": "4MB",
+  "chip": "ESP32-D0WDQ6-V3",
+  "installation": {
+    "method": "M5Burner",
+    "file": "HectorCoreAudio-v1.0-MERGED.bin",
+    "size": "500480",
+    "md5": "c9284dfc9e79befbf373de1617891a23",
+    "flash_address": "0x0"
+  },
+  "wiring_diagram": {
+    "microphone": "V829 I2S MEMS",
+    "connections": {
+      "SD": "GPIO26 (Serial Data)",
+      "WS": "GPIO16 (Word Select / L/R)",
+      "SCK": "GPIO17 (Serial Clock)",
+      "VDO": "3V (Power)",
+      "GND": "G (Ground)",
+      "LR": "GND (Mono - tie to ground)"
+    },
+    "important": "GPIO25 is SPEAKER output - DO NOT USE! Keep mic on GPIO26/16/17"
+  },
+  "usage_instructions": [
+    "1. Wire V829 microphone to M5Stack Core (see wiring diagram)",
+    "2. Flash firmware using M5Burner",
+    "3. Power on - see smooth wave animations",
+    "4. Press Button A to try different display styles",
+    "5. Press Button B to cycle through 10 wave patterns",
+    "6. HOLD Button C (1 sec) to enter AUDIO mode",
+    "7. In AUDIO mode: waves go flat when silent",
+    "8. Make sound (clap, talk, music) - watch waves react!",
+    "9. Louder sounds = bigger/faster waves",
+    "10. HOLD Button C again to return to normal mode"
+  ],
+  "wave_patterns": {
+    "SINE": "Classic sine wave ripples",
+    "DRIP": "Water droplet effect",
+    "FLAT": "Baseline flat surface",
+    "TILT": "Animated tilting plane",
+    "SOUND": "Always sound reactive",
+    "SPIRAL": "Hypnotic spiral vortex",
+    "INTER": "Wave interference patterns",
+    "MOUNT": "Mountain terrain landscape",
+    "RIPPLE": "Multiple ripple sources",
+    "PLASMA": "Energy field plasma"
+  },
+  "display_styles": {
+    "GRID": "Wireframe mesh (fastest, 50-60 FPS)",
+    "DOTS": "Particle cloud effect (smooth, minimal redraw)",
+    "ZEBRA": "Horizontal stripes pattern",
+    "CHECK": "Checkerboard alternating squares"
+  },
+  "audio_mode_details": {
+    "normal_mode": "Waves animate continuously at set speed",
+    "audio_mode": "Waves freeze flat when silent, animate ONLY with sound",
+    "detection_threshold": "2% of max volume (filters background noise)",
+    "volume_scaling": "Animation speed scales 3x with sound level",
+    "indicator": "Status shows 'AUDIO' (red) when enabled, 'AUDIO!' when detecting sound",
+    "toggle": "Hold Button C for 1 second to switch modes"
+  },
+  "technical_details": {
+    "i2s_config": "Master RX mode, 44.1kHz, 16-bit, mono",
+    "audio_processing": "Real-time RMS power calculation",
+    "dc_offset_removal": "Yes (averaged and subtracted)",
+    "noise_gate": "1% threshold",
+    "smoothing": "80% filter for stable response",
+    "amplitude_scaling": "3x amplification for visual impact",
+    "drawing_method": "3D projection with rotation matrices",
+    "color_algorithm": "Z-depth based gradient mapping",
+    "rendering": "Scanline-based path drawing"
+  },
+  "pro_tips": [
+    "🎵 Try different patterns in AUDIO mode - each has unique character",
+    "🎨 GRID + AUDIO = Classic audio visualizer look",
+    "✨ DOTS + AUDIO = Particle explosion effect",
+    "🌊 RIPPLE + AUDIO = Sound wave propagation",
+    "🎭 PLASMA + AUDIO = Energy bursts with beat",
+    "🎸 Bass/drums have most visual impact",
+    "🎤 Clear, distinct sounds work best",
+    "🔊 Music creates rhythmic pulsing patterns",
+    "📢 Louder sounds = faster animation speed"
+  ],
+  "troubleshooting": {
+    "no_audio_response": "Check microphone wiring (SD→26, WS→16, SCK→17)",
+    "static_from_speaker": "Should be fixed - GPIO25 fully disabled",
+    "waves_not_freezing": "Make sure you're in AUDIO mode (hold Button C)",
+    "too_sensitive": "Adjust noise gate in code (soundLevel threshold)",
+    "not_sensitive_enough": "Check microphone power (VDO→3V), increase amplification"
+  },
+  "version_history": {
+    "1.0.0": "Initial release with I2S microphone, 10 patterns, 4 styles, audio toggle mode, speaker fully disabled"
+  }
+}

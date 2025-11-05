@@ -1,0 +1,52 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║         🔌 CORRECT WIRING FOR YOUR M5STACK 🔌                ║
+╚══════════════════════════════════════════════════════════════╝
+
+✅ NEW SAFE WIRING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+V829 Mic Pin    →    M5Stack Core GPIO
+────────────────────────────────────────
+SD  (data)      →    GPIO26  ✓ (you already have this!)
+WS  (word sel)  →    GPIO16  ← Change to this
+SCK (clock)     →    GPIO17  ← Change to this
+VDO (power)     →    3V      ✓ (keep)
+GND             →    G       ✓ (keep)
+LR  (left/rig)  →    GND     ✓ (keep for mono)
+
+
+⚡ WHAT TO CHANGE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+You said SD is already on GPIO26 - PERFECT! Keep it there!
+
+Just move these two:
+• WS  → Move to GPIO16
+• SCK → Move to GPIO17
+
+Keep these the same:
+• SD  → GPIO26 (don't change!)
+• VDO → 3V
+• GND → G
+• LR  → GND
+
+
+🎯 WHY THESE PINS?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ GPIO26 - Safe, not used by speaker/LCD
+✓ GPIO16 - Safe, general purpose
+✓ GPIO17 - Safe, general purpose
+✓ All avoid GPIO25 (SPEAKER!)
+
+
+📍 SUMMARY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SD  on GPIO26 - ✓ Already correct!
+WS  on GPIO16 - Move here
+SCK on GPIO17 - Move here
+
+Ready to flash after you rewire WS and SCK!
+
